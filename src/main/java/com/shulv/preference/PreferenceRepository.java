@@ -1,0 +1,6 @@
+package com.shulv.preference;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PreferenceRepository extends JpaRepository<UserPreference, Long> {
+}
