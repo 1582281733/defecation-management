@@ -13,7 +13,7 @@ public final class DatabaseBootstrap {
     public static void ensureDatabase() {
         loadDriver();
         String username = envOrDefault("DB_USERNAME", "root");
-        String password = envOrEmpty("DB_PASSWORD");
+        String password = envOrDefault("DB_PASSWORD", "root");
         try (Connection connection = DriverManager.getConnection(serverUrl(), username, password);
              Statement statement = connection.createStatement()) {
             statement.executeUpdate("CREATE DATABASE IF NOT EXISTS defecation_management "
@@ -22,7 +22,7 @@ public final class DatabaseBootstrap {
                     + "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
         } catch (SQLException ex) {
             throw new IllegalStateException("无法连接 MySQL（" + ex.getMessage()
-                    + "）。请设置环境变量 DB_USERNAME 和 DB_PASSWORD，默认用户是 root。", ex);
+                    + "）。请设置环境变量 DB_USERNAME 和 DB_PASSWORD，默认用户是 root，默认密码是 root。", ex);
         }
     }
 
@@ -46,13 +46,5 @@ public final class DatabaseBootstrap {
             return fallback;
         }
         return value.trim();
-    }
-
-    private static String envOrEmpty(String key) {
-        String value = System.getenv(key);
-        if (value == null) {
-            return "";
-        }
-        return value;
     }
 }

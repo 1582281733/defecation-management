@@ -6,21 +6,21 @@
 
 ## 启动
 
-本机 MySQL 需要已经在跑，默认账号是 `root`，密码为空。如果 root 有密码，在 PowerShell 里先设环境变量：
+本机 MySQL 需要已经在跑，默认账号是 `root`，密码是 `root`。直接启动：
+
+```powershell
+mvn spring-boot:run
+```
+
+如果本机 MySQL 密码不是 `root`，在 PowerShell 里先设环境变量：
 
 ```powershell
 $env:DB_USERNAME="root"
 $env:DB_PASSWORD="你的密码"
 mvn spring-boot:run
+```
 
 数据库不在本机 `3306` 时，再加 `DB_HOST`、`DB_PORT`。
-```
-
-没有密码就直接：
-
-```powershell
-mvn spring-boot:run
-```
 
 应用会自己创建数据库 `defecation_management`，并建好表。浏览器打开 [http://localhost:8080](http://localhost:8080)。
 
