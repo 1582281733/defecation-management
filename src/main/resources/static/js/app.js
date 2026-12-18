@@ -64,7 +64,7 @@ function authHtml() {
     const register = state.authMode === 'register';
     return `<section class="view auth">
         <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h1 class="brand">舒律</h1>
+        <h1 class="brand">粑粑搭子</h1>
         <p class="lede">规律排便，守护肛门健康。</p>
         <div class="segment">
             <button type="button" id="show-login" class="${register ? '' : 'active'}">登录</button>
@@ -75,7 +75,7 @@ function authHtml() {
             <label class="field"><span>密码</span><input id="password" type="password" maxlength="32" autocomplete="${register ? 'new-password' : 'current-password'}" placeholder="至少 6 位"></label>
             ${confirmField(register)}
             <p class="form-error" id="auth-error"></p>
-            <button class="primary" id="auth-submit" type="submit">${register ? '创建账号' : '进入舒律'}</button>
+            <button class="primary" id="auth-submit" type="submit">${register ? '创建账号' : '进入粑粑搭子'}</button>
         </form>
         <p class="fine">记录只留在你的账号里</p>
     </section>`;
