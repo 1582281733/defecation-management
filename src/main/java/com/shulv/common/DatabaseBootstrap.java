@@ -12,8 +12,8 @@ public final class DatabaseBootstrap {
 
     public static void ensureDatabase() {
         loadDriver();
-        String username = envOrDefault("DB_USERNAME", "root");
-        String password = envOrDefault("DB_PASSWORD", "root");
+        String username = envOrDefault("DB_USERNAME", "defecation-management");
+        String password = envOrDefault("DB_PASSWORD", "123456");
         try (Connection connection = DriverManager.getConnection(serverUrl(), username, password);
              Statement statement = connection.createStatement()) {
             statement.executeUpdate("CREATE DATABASE IF NOT EXISTS defecation_management "
