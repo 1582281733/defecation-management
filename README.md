@@ -22,7 +22,7 @@ mvn spring-boot:run
 
 数据库不在本机 `3306` 时，再加 `DB_HOST`、`DB_PORT`。
 
-应用会自己创建数据库 `defecation_management`，并建好表。浏览器打开 [http://localhost:8080](http://localhost:8080)。
+先手动执行 `sql/init.sql` 创建数据库 `defecation-management`，应用启动后会通过 `application.yml` 连接数据库并自动建表。浏览器打开 [http://localhost:8080](http://localhost:8080)。
 
 JDK 8 或 17 都可以。
 
